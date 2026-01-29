@@ -15,6 +15,8 @@
     Furthermore, I certify that this assignment was prepared by me specifically for the CIS*2500 Winter 2026 course.
 */
 
+// Network congestion analysis utilities
+
 #include "telecom.h"
 
 int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
