@@ -15,6 +15,8 @@
     Furthermore, I certify that this assignment was prepared by me specifically for the CIS*2500 Winter 2026 course.
 */
 
+// Billing calculations for call and data usage
+
 #include "telecom.h"
 
 double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
