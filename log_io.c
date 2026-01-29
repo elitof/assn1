@@ -17,6 +17,8 @@
 
 #include "telecom.h"
 
+// Log I/O fuction for reading and writing network logs
+
 int loadLogs(char *filename, LogEntry logs[])
 {
     FILE *fp = fopen(filename, "r");
@@ -52,9 +54,6 @@ int loadLogs(char *filename, LogEntry logs[])
     return count;
 }
 
-/*
-Purpose: Saves filtered logs into a CSV file.
-*/
 int saveReport(char *filename, LogEntry logs[], int count, int filterCode)
 {
     FILE *fp = fopen(filename, "w");
