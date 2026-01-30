@@ -17,8 +17,6 @@
 
 #include "telecom.h"
 
-// Log I/O fuction for reading and writing network logs
-
 int loadLogs(char *filename, LogEntry logs[])
 {
     // open file for reading and check if null
