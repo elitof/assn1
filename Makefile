@@ -22,4 +22,4 @@ search.o: search.c telecom.h
 	$(CC) $(CFLAGS) -c search.c
 
 clean:
-	rm -f *.o telecom_analyzer_efuchs *.csv
+	rm -f *.o telecom_analyzer_1370056 *.csv
