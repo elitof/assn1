@@ -15,22 +15,31 @@
     Furthermore, I certify that this assignment was prepared by me specifically for the CIS*2500 Winter 2026 course.
 */
 
-// Billing calculations for call and data usage
-
 #include "telecom.h"
 
 double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
 {
+    // store unique ID's in logs
     char users[MAX_LOGS][MAX_ID_LEN];
+
+    // store total billed amount
     double totals[MAX_LOGS];
+
+    // track number of unique users
     int unique = 0;
 
+    // process all log entries for accumulating total billing
     for (int i = 0; i < count; i++)
     {
+        // convert length of calls from seconds to minutes
         double minutes = logs[i].duration / 60.0;
+
+        // calculation for total bill including tax
         double bill = (minutes * CALL_RATE + logs[i].dataUsage * DATA_RATE) * TAX_RATE;
 
         int idx = -1;
+
+        // search for current user ID in list of users
         for (int j = 0; j < unique; j++)
         {
             if (strcmp(users[j], logs[i].userID) == 0)
@@ -40,6 +49,7 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
             }
         }
 
+        // if new user, add to list
         if (idx == -1)
         {
             strcpy(users[unique], logs[i].userID);
@@ -48,6 +58,7 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
         }
         else
         {
+            // add log/s bill to to user total
             totals[idx] += bill;
         }
     }
@@ -55,6 +66,7 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
     double max = -1;
     int maxIdx = 0;
 
+    // find user with maximum total bill
     for (int i = 0; i < unique; i++)
     {
         if (totals[i] > max)
@@ -64,6 +76,7 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
         }
     }
 
+    // copy highest bill into result buffer
     strcpy(resultUID, users[maxIdx]);
     return max;
 }
