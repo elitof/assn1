@@ -15,23 +15,29 @@
     Furthermore, I certify that this assignment was prepared by me specifically for the CIS*2500 Winter 2026 course.
 */
 
-// Network congestion analysis utilities
-
 #include "telecom.h"
 
 int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
 {
+    // store tower ID's that dropped calls
     int towerIDs[MAX_LOGS];
+
+    // track number of dropped calls for each tower
     int dropCounts[MAX_LOGS];
+
+    // track how many towers recorded
     int unique = 0;
 
+    // scan through all entries
     for (int i = 0; i < count; i++)
     {
+        // only look at dropped calls
         if (logs[i].successCode == 0)
         {
             int tower = logs[i].towerID;
             int found = -1;
 
+            // search for current tower in the list of all towers
             for (int j = 0; j < unique; j++)
             {
                 if (towerIDs[j] == tower)
@@ -41,6 +47,7 @@ int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
                 }
             }
 
+            // if new tower, add to list of towers
             if (found == -1)
             {
                 towerIDs[unique] = tower;
@@ -54,7 +61,10 @@ int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
         }
     }
 
+    // check how many towers exceed congestion threshold
     int congested = 0;
+
+    // count towers that their dropped calls exceed threshold
     for (int i = 0; i < unique; i++)
     {
         if (dropCounts[i] > threshold)
