@@ -17,6 +17,22 @@
 
 #include "telecom.h"
 
+/*
+    Function: loadLogs
+    Purpose: Reads network log data from a CSV file and stores it in an array of LogEntry structs.
+    Parameters:
+       filename (char *): Name of the input CSV file.
+       logs (LogEntry[]): Array where parsed log entries will be stored.
+    Example: int count = loadLogs("network_logs.csv", logs);
+    Effects:
+       Opens the file.
+       Parses each line into struct.
+       Fills the logs array.
+    Return:
+       (int) Number of log entries successfully read.
+       Returns 0 if file cannot be opened.
+*/
+
 int loadLogs(char *filename, LogEntry logs[])
 {
     // open file for reading and check if null
@@ -34,28 +50,24 @@ int loadLogs(char *filename, LogEntry logs[])
     {
         line[strcspn(line, "\r\n")] = '\0';
 
-        // extract user ID
+        // extract and store user ID, call duration, data usage, tower ID, whether the call was dropped dropped or succeeded
         char *token = strtok(line, ",");
         if (token == NULL) continue;
         strcpy(logs[count].userID, token);
 
-        // extract and store call duration
         token = strtok(NULL, ",");
         logs[count].duration = atoi(token);
 
-        // extract and store data usage
         token = strtok(NULL, ",");
         logs[count].dataUsage = atof(token);
 
-        // extract and store tower ID
         token = strtok(NULL, ",");
         logs[count].towerID = atoi(token);
 
-        // extract and store whether the call was dropped or if succeeded
         token = strtok(NULL, ",");
         logs[count].successCode = atoi(token);
 
-        // move to next available slot
+        // move to next slot
         count++;
     }
 
@@ -64,6 +76,22 @@ int loadLogs(char *filename, LogEntry logs[])
 
     return count;
 }
+
+/*
+    Function: saveReport
+    Purpose: Writes log entries to a CSV file based on successCode.
+    Parameters:
+       filename (char *): Name of the output CSV file.
+       logs (LogEntry[]): Array of log entries.
+       count (int): Total number of entries in logs array.
+       filterCode (int): Success code to filter by (1 = success, 0 = dropped).
+    Example: saveReport("success.csv", logs, count, 1);
+    Effects:
+       Creates or overwrites a CSV file.
+       Writes matching log entries into the file.
+    Return:
+       (int) Number of records written to the file.
+*/
 
 int saveReport(char *filename, LogEntry logs[], int count, int filterCode)
 {
@@ -74,7 +102,6 @@ int saveReport(char *filename, LogEntry logs[], int count, int filterCode)
     // write header row for readability
     fprintf(fp, "UserID,Duration,DataUsage,TowerID,SuccessCode\n");
 
-    // count how many rows are written
     int written = 0;
 
     // scan through all log and write only the ones that match and then output

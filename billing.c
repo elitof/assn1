@@ -17,15 +17,28 @@
 
 #include "telecom.h"
 
+/*
+    Function: getHighestBilledUser
+    Purpose: Calculates total billing for each user and find highest billed user.
+    Parameters:
+       logs (LogEntry[]): Array of log entries.
+       count (int): Total number of log entries.
+       resultUID (char *): Buffer where the highest billed user ID will be stored.
+    Example: double max = getHighestBilledUser(logs, count, topUser);
+    Effects:
+       Computes billing using call duration and data usage.
+       Copies highest billed user ID into resultUID.
+    Return:
+       (double) Total bill amount of the highest billed user.
+*/
+
 double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
 {
     // store unique ID's in logs
     char users[MAX_LOGS][MAX_ID_LEN];
 
-    // store total billed amount
     double totals[MAX_LOGS];
 
-    // track number of unique users
     int unique = 0;
 
     // process all log entries for accumulating total billing

@@ -17,6 +17,21 @@
 
 #include "telecom.h"
 
+/*
+    Function: getCongestedTowerCount
+    Purpose: Determines how many unique towers have dropped calls greater than a threshold.
+    Parameters:
+       logs (LogEntry[]): Array of log entries.
+       count (int): Total number of log entries.
+       threshold (int): Maximum allowed dropped calls before tower is possible congested.
+    Example: int congested = getCongestedTowerCount(logs, count, 5);
+    Effects:
+       Analyzes dropped calls in the logs.
+       Counts towers greater than threshold.
+    Return:
+       (int) Number of unique towers with dropped calls greater than threshold.
+*/
+
 int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
 {
     // store tower ID's that dropped calls
@@ -28,16 +43,15 @@ int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
     // track how many towers recorded
     int unique = 0;
 
-    // scan through all entries
+    // scan through all entries, looking only at dropped calls and search for current list of all towers
     for (int i = 0; i < count; i++)
     {
-        // only look at dropped calls
+      
         if (logs[i].successCode == 0)
         {
             int tower = logs[i].towerID;
             int found = -1;
 
-            // search for current tower in the list of all towers
             for (int j = 0; j < unique; j++)
             {
                 if (towerIDs[j] == tower)
@@ -61,9 +75,7 @@ int getCongestedTowerCount(LogEntry logs[], int count, int threshold)
         }
     }
 
-    // check how many towers exceed congestion threshold
     int congested = 0;
-
     // count towers that their dropped calls exceed threshold
     for (int i = 0; i < unique; i++)
     {

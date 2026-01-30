@@ -17,6 +17,20 @@
 
 #include "telecom.h"
 
+/*
+    Function: countUserLogs
+    Purpose: Counts how many log entries from a specified user.
+    Parameters:
+       logs (LogEntry[]): Array of log entries.
+       count (int): Total number of log entries.
+       targetUID (char *): User ID to search for.
+    Example: int found = countUserLogs(logs, count, "UID-2001");
+    Effects:
+       Scans the logs array for matching user IDs.
+    Return:
+       (int) Number of log entries matching the target user ID.
+*/
+
 int countUserLogs(LogEntry logs[], int count, char *targetUID)
 {
     // track matching log entries
