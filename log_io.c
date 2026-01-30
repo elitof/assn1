@@ -99,9 +99,6 @@ int saveReport(char *filename, LogEntry logs[], int count, int filterCode)
     FILE *fp = fopen(filename, "w");
     if (fp == NULL) return 0;
 
-    // write header row for readability
-    fprintf(fp, "UserID,Duration,DataUsage,TowerID,SuccessCode\n");
-
     int written = 0;
 
     // scan through all log and write only the ones that match and then output
