@@ -1,0 +1,4 @@
+*.o
+telecom_analyzer_*
+success.csv
+dropped.csv
