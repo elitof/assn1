@@ -3,9 +3,6 @@ CFLAGS = -Wall -std=c99
 
 OBJ = main.o log_io.o analytics.o billing.o search.o
 
-telecom_analyzer_efuchs: $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o telecom_analyzer_efuchs
-
 telecom_analyzer_1370056: $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o telecom_analyzer_1370056
 
