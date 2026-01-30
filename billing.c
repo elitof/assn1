@@ -44,11 +44,8 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
     // process all log entries for accumulating total billing
     for (int i = 0; i < count; i++)
     {
-        // convert length of calls (seconds to minutes)
-        double minutes = logs[i].duration / 60.0;
-
         // calculation for total bill including tax
-        double bill = (minutes * CALL_RATE + logs[i].dataUsage * DATA_RATE) * TAX_RATE;
+        double bill = (logs[i].duration * CALL_RATE + logs[i].dataUsage * DATA_RATE) * TAX_RATE;
 
         int index = -1;
 
