@@ -34,7 +34,7 @@
 
 double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
 {
-    // store unique ID's in logs
+    // store unique IDs in logs
     char users[MAX_LOGS][MAX_ID_LEN];
 
     double totals[MAX_LOGS];
@@ -44,26 +44,26 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
     // process all log entries for accumulating total billing
     for (int i = 0; i < count; i++)
     {
-        // convert length of calls from seconds to minutes
+        // convert length of calls (seconds to minutes)
         double minutes = logs[i].duration / 60.0;
 
         // calculation for total bill including tax
         double bill = (minutes * CALL_RATE + logs[i].dataUsage * DATA_RATE) * TAX_RATE;
 
-        int idx = -1;
+        int index = -1;
 
         // search for current user ID in list of users
         for (int j = 0; j < unique; j++)
         {
             if (strcmp(users[j], logs[i].userID) == 0)
             {
-                idx = j;
+                index = j;
                 break;
             }
         }
 
         // if new user, add to list
-        if (idx == -1)
+        if (index == -1)
         {
             strcpy(users[unique], logs[i].userID);
             totals[unique] = bill;
@@ -72,12 +72,12 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
         else
         {
             // add log/s bill to to user total
-            totals[idx] += bill;
+            totals[index] += bill;
         }
     }
 
     double max = -1;
-    int maxIdx = 0;
+    int maxindex = 0;
 
     // find user with maximum total bill
     for (int i = 0; i < unique; i++)
@@ -85,11 +85,11 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID)
         if (totals[i] > max)
         {
             max = totals[i];
-            maxIdx = i;
+            maxindex = i;
         }
     }
 
     // copy highest bill into result buffer
-    strcpy(resultUID, users[maxIdx]);
+    strcpy(resultUID, users[maxindex]);
     return max;
 }
