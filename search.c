@@ -15,18 +15,20 @@
     Furthermore, I certify that this assignment was prepared by me specifically for the CIS*2500 Winter 2026 course.
 */
 
-//User log search and count utilities
-
 #include "telecom.h"
 
 int countUserLogs(LogEntry logs[], int count, char *targetUID)
 {
+    // track matching log entries
     int matches = 0;
 
+    // scan all log entries
     for (int i = 0; i < count; i++)
     {
+        // compare current user ID with target user ID
         if (strcmp(logs[i].userID, targetUID) == 0)
         {
+            // add 1 to matches if match is found
             matches++;
         }
     }
